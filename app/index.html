@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MedMinder</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>MedMinder</h1>
+  <div class="pills">
+    <span id="mode" class="pill"></span>
+    <span id="esp" class="pill off">ESP32 offline</span>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="statusCard">
+    <h2>Latest dose</h2>
+    <div id="statusBig" class="big idle">No dose sent yet</div>
+    <div id="statusSub" class="sub"></div>
+  </section>
+
+  <section class="card">
+    <h2>Medicine box sensors</h2>
+    <dl class="stats">
+      <div><dt>Temperature</dt><dd id="temp">—</dd></div>
+    </dl>
+    <ul id="slotList" class="list slots"></ul>
+    <div id="sensorAt" class="sub"></div>
+  </section>
+
+  <section class="card">
+    <h2>Alarms</h2>
+    <ul id="alarmList" class="list"></ul>
+    <form id="alarmForm" class="row">
+      <input id="fMed" placeholder="Medicine name" required maxlength="30">
+      <select id="fSlot" aria-label="Compartment"></select>
+      <input id="fTime" type="time" required>
+      <button type="submit">Add</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>History <small>(last 7 days)</small></h2>
+    <ul id="logList" class="list" tabindex="0" aria-label="Dose history, last 7 days"></ul>
+  </section>
+
+  <section class="card" id="mockCard" hidden>
+    <h2>Simulated ESP32 <small>(demo mode)</small></h2>
+    <div class="row wrap">
+      <button data-sim="received">Received</button>
+      <button data-ir="present">Object detected</button>
+      <button data-ir="clear">Object removed</button>
+      <button data-sim="missed">Missed</button>
+      <button id="simOnline">Toggle online</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Settings</h2>
+    <label>Family code
+      <input id="code" maxlength="24" autocapitalize="off" autocomplete="off">
+    </label>
+    <p class="hint">Everyone in the family and the ESP32 must use the same code.</p>
+    <button id="notifBtn" class="ghost">Enable notifications</button>
+  </section>
+</main>
+
+<div id="ring" class="ring" hidden>
+  <div class="ringbox">
+    <div id="ringDot" class="dot"></div>
+    <h2 id="ringTitle">Time for medicine</h2>
+    <p id="ringSub"></p>
+    <button id="ringStop">Stop alarm</button>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "d": {
+      "$code": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}

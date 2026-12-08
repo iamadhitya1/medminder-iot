@@ -1,0 +1,10 @@
+{
+  "database": { "rules": "database.rules.json" },
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "database.rules.json", ".firebaserc", "**/.*", "**/node_modules/**", "*.md", "firmware/**", "_backup*/**"],
+    "headers": [
+      { "source": "**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}
